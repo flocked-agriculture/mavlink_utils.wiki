@@ -30,6 +30,7 @@ It is expected that endianness match the mavlink spec for [pack format](https://
 | format_flags          | uint16_t | (Bitmask) Set of flags to allow for various format changes. 0 means none of the flags apply. See FLAGS enum below. |
 
 FORMAT_FLAGS Enum
+
 This is a bitmask meaning each entry should double the previous.
 
 | Value | Name            | Description                                                     |
