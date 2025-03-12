@@ -22,7 +22,7 @@ It is expected that endianness match the mavlink spec for [pack format](https://
 
 ### File Header (30 bytes)
 
-| Field          | Type     | Description                                                                                              |
+| Field          | C Type     | Description                                                                                              |
 | :------------- | :------- | :------------------------------------------------------------------------------------------------------- |
 | uuid           | char[16] | A unique identifier for this log file.                                                                   |
 | timestamp_us   | uint64_t | Unix timestamp that notes when logging started in microseconds.                                          |
@@ -40,7 +40,7 @@ This is a bitmask meaning each entry should double the previous.
 
 ### Mavlink Message Definitions (44 bytes without payload)
 
-| Field             | Type     | Description                                                                                                                                               |
+| Field             | C Type     | Description                                                                                                                                               |
 | :---------------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | mav_version_major | uint32_t | MAVLink protocol major version.                                                                                                                           |
 | mav_version_minor | uint32_t | MAVLink protocol minor version.                                                                                                                           |
@@ -52,7 +52,7 @@ This is a bitmask meaning each entry should double the previous.
 
 As many entries as there are room to write can be appended to the file content post mavlink definitions. Each entry could have up to the following structure. Each field in the following structure is optional as determined by the flags listed above.
 
-| Field        | Type     | Description                                                                                                                                       |
+| Field        | C Type     | Description                                                                                                                                       |
 | :----------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
 | type         | uint8_t  | This indicates the payload type. See ENTRY_TYPE enum below. This field is NOT present if the MAVLINK_ONLY flag is set.                            |
 | timestamp_us | uint64_t | Unix timestamp in microseconds for which this corresponding payload was acted upon. This field is NOT present if the NOT_TIMESTAMPED flag is set. |
