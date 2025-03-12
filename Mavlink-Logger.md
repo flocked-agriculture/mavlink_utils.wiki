@@ -26,10 +26,11 @@ It is expected that endianness match the mavlink spec for [pack format](https://
 | :------------- | :------- | :------------------------------------------------------------------------------------------------------- |
 | uuid           | char[16] | A unique identifier for this log file.                                                                   |
 | timestamp_us   | uint64_t | Unix timestamp that notes when logging started in microseconds.                                          |
-| format_version | uint32_t | Version number for this file format.                                                                     |
-| flags          | uint16_t | Set of flags to allow for various format changes. 0 means none of the flags apply. See FLAGS enum below. |
+| format_version | uint32_t | Version number for this file format as determined by this documentation. Currently 1. 0 means a custom format is being used.                                                                     |
+| format_flags          | uint16_t | (Bitmask) Set of flags to allow for various format changes. 0 means none of the flags apply. See FLAGS enum below. |
 
-FLAGS Enum
+FORMAT_FLAGS Enum
+This is a bitmask meaning each entry should double the previous.
 
 | Value | Name            | Description                                                     |
 | :---- | :-------------- | :-------------------------------------------------------------- |
